@@ -23,10 +23,15 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
       - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager --install \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Extract project
         run: |
@@ -40,11 +45,12 @@ jobs:
 
       - name: Build APK
         run: |
-          DIR=$(find project -name settings.gradle -o -name settings.gradle.kts | head -1 | xargs dirname)
-          if [ -z "$DIR" ]; then
+          FILE=$(find project \( -name settings.gradle -o -name settings.gradle.kts \) | head -1)
+          if [ -z "$FILE" ]; then
             echo "Gradle project not found"
             exit 1
           fi
+          DIR=$(dirname "$FILE")
           gradle -p "$DIR" assembleDebug
 
       - name: Upload APK
