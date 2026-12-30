@@ -36,7 +36,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir project
-          unzip "VidoraAndroid_Source (1).zip" -d project
+          unzip VidoraAndroid_Source*.zip -d project
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
